@@ -1,69 +1,92 @@
-# React + TypeScript + Vite
+# NLW Agents
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Projeto desenvolvido durante o evento NLW Agents da Rocketseat. Uma aplicação de salas interativas construída com React e TypeScript.
 
-Currently, two official plugins are available:
+## 🚀 Tecnologias
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **React 19** - Biblioteca para construção da interface
+- **TypeScript** - Superset do JavaScript com tipagem estática
+- **Vite** - Build tool e dev server
+- **React Router DOM** - Roteamento client-side
+- **TanStack Query** - Gerenciamento de estado assíncrono
+- **Tailwind CSS** - Framework CSS utilitário
+- **Radix UI** - Componentes acessíveis
+- **Biome** - Formatter e linter
 
-## Expanding the ESLint configuration
+## 📁 Estrutura do Projeto
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+src/
+├── components/ui/     # Componentes reutilizáveis
+├── lib/              # Utilitários
+├── pages/            # Páginas da aplicação
+│   ├── create-room/  # Lista de salas
+│   └── room/         # Detalhes da sala
+└── app.tsx           # Configuração de rotas
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 🎯 Padrões Adotados
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- **Componentes funcionais** com hooks
+- **TypeScript strict** para máxima type safety
+- **Arquitetura baseada em páginas** com React Router
+- **Gerenciamento de estado** com TanStack Query
+- **Acessibilidade** seguindo padrões WCAG
+- **Code quality** com Biome + Ultracite
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## ⚙️ Setup
+
+### Pré-requisitos
+
+- Node.js 18+
+- npm/yarn/pnpm
+
+### Instalação
+
+```bash
+# Clone o repositório
+git clone <repository-url>
+
+# Entre na pasta do projeto
+cd nlw-agents/web
+
+# Instale as dependências
+npm install
+
+# Inicie o servidor de desenvolvimento
+npm run dev
 ```
+
+### Scripts disponíveis
+
+```bash
+npm run dev      # Servidor de desenvolvimento
+npm run build    # Build para produção
+npm run preview  # Preview do build local
+```
+
+## 🔧 Configuração
+
+O projeto utiliza configurações zero-config através do Ultracite, que gerencia automaticamente:
+
+- Formatação de código com Biome
+- Linting com regras de acessibilidade
+- TypeScript strict mode
+- Build otimizado com Vite
+
+Para ajustar configurações específicas, edite:
+
+- [`biome.jsonc`](biome.jsonc) - Configurações do Biome
+- [`vite.config.ts`](vite.config.ts) - Configurações do Vite
+- [`tailwind.config.js`] - Configurações do Tailwind (se necessário)
+
+## 🌐 API
+
+A aplicação consome uma API REST em `http://localhost:3333` para:
+
+- Listar salas disponíveis
+- Acessar detalhes de salas específicas
+
+## 📝 Licença
+
+Projeto desenvolvido durante o evento NLW Agents da [Rocketseat](https://rocketseat.com.br).
